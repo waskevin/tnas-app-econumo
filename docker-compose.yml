@@ -1,9 +1,6 @@
 services:
   econumo:
-    image: 
-econumo/econumo-ce
-:
-beta
+    image: econumo/econumo-ce:beta
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
