@@ -22,10 +22,10 @@ Econumo 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name econumo --restart unless-stopped -e TZ=Asia/Shanghai econumo/econumo-ce:beta
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方配置要求容器 HTTP 端口 80、`DATABASE_URL` 和公开访问地址；SQLite 数据位于 `/app/var/db`，JWT 密钥位于 `/app/var/jwt`。本 TOS 包映射宿主机 10057，并持久化数据库与密钥目录。
 
 ## 配置与数据
 
