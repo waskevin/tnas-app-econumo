@@ -7,7 +7,7 @@ TOS 应用仓库说明：Econumo 的容器化部署与应用中心打包准备�
 Econumo 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://econumo.com
-- Docker 镜像：econumo/econumo-ce:beta
+- Docker 镜像：ghcr.io/econumo/econumo:latest（官方自托管镜像）
 - 项目仓库：https://github.com/waskevin/tnas-app-econumo
 
 ## 双架构支持
@@ -17,15 +17,15 @@ Econumo 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 beta，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+官方当前自托管安装文档使用 `ghcr.io/econumo/econumo:latest`；发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查，并在上游发布固定版本后更新为固定标签。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name econumo --restart unless-stopped -e TZ=Asia/Shanghai econumo/econumo-ce:beta
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方配置要求容器 HTTP 端口 80、`DATABASE_URL` 和公开访问地址；SQLite 数据位于 `/app/var/db`，JWT 密钥位于 `/app/var/jwt`。本 TOS 包映射宿主机 10057，并持久化数据库与密钥目录。
 
 ## 配置与数据
 
@@ -35,8 +35,8 @@ docker run -d --name econumo --restart unless-stopped -e TZ=Asia/Shanghai econum
 
 ## 合规与维护
 
-- 来源：上游项目和 Docker Hub 镜像。
-- 版本：固定版本标签，变更时更新说明。
+- 来源：上游项目和 GitHub Container Registry 官方镜像。
+- 版本：跟随官方自托管标签；变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Econumo 上游项目许可证为准。
 - 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
@@ -44,7 +44,7 @@ docker run -d --name econumo --restart unless-stopped -e TZ=Asia/Shanghai econum
 ## 相关链接
 
 - 上游：https://econumo.com
-- 镜像：https://hub.docker.com/r/econumo/econumo-ce
+- 镜像：https://ghcr.io/econumo/econumo
 
 
 ## 仓库文件

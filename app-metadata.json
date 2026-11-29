@@ -1,8 +1,8 @@
 {
   "name": "Econumo",
   "source": "https://econumo.com",
-  "docker_image": "econumo/econumo-ce:beta",
-  "version": "beta",
+  "docker_image": "ghcr.io/econumo/econumo:latest",
+  "version": "latest",
   "repository": "https://github.com/waskevin/tnas-app-econumo",
   "architectures": [
     "linux/amd64",

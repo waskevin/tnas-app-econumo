@@ -1,6 +1,20 @@
 services:
   econumo:
-    image: econumo/econumo-ce:beta
+    image: ghcr.io/econumo/econumo:latest
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///app/var/db/db.sqlite}
+      ECONUMO_URL: ${ECONUMO_URL:-http://localhost:10057}
+      ECONUMO_ALLOW_REGISTRATION: ${ECONUMO_ALLOW_REGISTRATION:-true}
+    ports:
+      - "10057:80"
+    volumes:
+      - ./db:/app/var/db
+      - ./jwt:/app/var/jwt
+    healthcheck:
+      test: ["CMD", "/app/econumo", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
