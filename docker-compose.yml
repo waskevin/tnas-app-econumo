@@ -4,3 +4,12 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      PORT: 80
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///app/var/db/db.sqlite}
+      ECONUMO_URL: ${ECONUMO_URL:-http://localhost:10057}
+      ECONUMO_ALLOW_REGISTRATION: ${ECONUMO_ALLOW_REGISTRATION:-true}
+    ports:
+      - "10057:80"
+    volumes:
+      - ./db:/app/var/db
+      - ./jwt:/app/var/jwt
