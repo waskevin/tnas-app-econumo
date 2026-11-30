@@ -1,8 +1,8 @@
 {
   "name": "Econumo",
   "source": "https://econumo.com",
-  "docker_image": "ghcr.io/econumo/econumo:latest",
-  "version": "latest",
+  "docker_image": "econumo/econumo-ce@sha256:00318561e76475e9998bf787976aee881d9bdbe2ec2815ea7970c980f7bd97e8",
+  "version": "digest-00318561",
   "repository": "https://github.com/waskevin/tnas-app-econumo",
   "architectures": [
     "linux/amd64",

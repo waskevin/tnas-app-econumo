@@ -1,20 +1,14 @@
 services:
   econumo:
-    image: ghcr.io/econumo/econumo:latest
+    image: econumo/econumo-ce@sha256:00318561e76475e9998bf787976aee881d9bdbe2ec2815ea7970c980f7bd97e8
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
-      DATABASE_URL: ${DATABASE_URL:?set_econumo_database_url}
+      APP_ENV: ${APP_ENV:-prod}
+      APP_SECRET: ${APP_SECRET:?set_a_random_app_secret}
       ECONUMO_URL: ${ECONUMO_URL:-http://localhost:10057}
       ECONUMO_ALLOW_REGISTRATION: ${ECONUMO_ALLOW_REGISTRATION:-true}
     ports:
       - "10057:80"
     volumes:
-      - ./db:/app/var/db
-      - ./jwt:/app/var/jwt
-    healthcheck:
-      test: ["CMD", "/app/econumo", "healthcheck"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 30s
+      - ./db:/var/www/var/db
