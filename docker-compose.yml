@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
-      DATABASE_URL: ${DATABASE_URL:-sqlite:///app/var/db/db.sqlite}
+      DATABASE_URL: ${DATABASE_URL:?set_econumo_database_url}
       ECONUMO_URL: ${ECONUMO_URL:-http://localhost:10057}
       ECONUMO_ALLOW_REGISTRATION: ${ECONUMO_ALLOW_REGISTRATION:-true}
     ports:
