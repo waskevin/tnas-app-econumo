@@ -45,7 +45,6 @@ docker compose up -d
 - 上游：https://econumo.com
 - 镜像：https://ghcr.io/econumo/econumo
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
